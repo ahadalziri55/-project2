@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>شيف عهد</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Tajawal', sans-serif;
+    }
+    
+    .burgundy-gradient {
+      background: linear-gradient(135deg, #151414 0%, #000000 50%, #080808 100%);
+    }
+    
+    .glass-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .chat-bubble-ai {
+      background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 100%);
+      border-right: 3px solid #D4AF37;
+    }
+    
+    .chat-bubble-user {
+      background: linear-gradient(135deg, #D4AF37 0%, #B8962E 100%);
+    }
+    
+    .golden-btn {
+      background: linear-gradient(135deg, #D4AF37 0%, #B8962E 100%);
+      transition: all 0.3s ease;
+    }
+    
+    .golden-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+    }
+    
+    .recipe-card {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .recipe-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(212, 175, 55, 0.3);
+    }
+    
+    .floating-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      animation: float 8s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-30px) rotate(180deg); }
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(212, 175, 55, 0.6); }
+    }
+    
+    .typing-indicator span {
+      animation: typing 1.4s infinite;
+      animation-fill-mode: both;
+    }
+    
+    .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+    
+    @keyframes typing {
+      0%, 100% { opacity: 0.3; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-5px); }
+    }
+    
+    .scroll-fade::-webkit-scrollbar {
+      width: 6px;
+    }
+    
+    .scroll-fade::-webkit-scrollbar-track {
+      background: rgba(255,255,255,0.05);
+      border-radius: 10px;
+    }
+    
+    .scroll-fade::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.3);
+      border-radius: 10px;
+    }
+    
+    .category-chip {
+      transition: all 0.3s ease;
+    }
+    
+    .category-chip:hover, .category-chip.active {
+      background: linear-gradient(135deg, #D4AF37 0%, #B8962E 100%);
+      color: #f7e096;
+    }
+    
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .animate-slide-in {
+      animation: slideIn 0.5s ease forwards;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full burgundy-gradient text-white overflow-auto"><!-- Decorative Orbs -->
+  <div class="floating-orb w-96 h-96 bg-amber-500/20 top-0 right-0" style="position:fixed;"></div>
+  <div class="floating-orb w-80 h-80 bg-rose-900/30 bottom-0 left-0" style="position:fixed; animation-delay: -4s;"></div>
+  <div class="min-h-full relative z-10"><!-- Header -->
+   <header class="glass-card sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-4">
+     <div class="flex items-center justify-between">
+      <div class="flex items-center gap-3">
+       <div class="w-12 h-12 rounded-xl golden-btn flex items-center justify-center">
+        <svg class="w-7 h-7 text-gray-900" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+        </svg>
+       </div>
+       <div>
+        <h1 id="site-title" class="text-2xl font-bold bg-gradient-to-l from-amber-200 to-amber-400 bg-clip-text text-transparent:>شيف عهد الصناعي </h1>
+        <p id="site-subtitle" class="text-amber-200/60 text-sm">مساعدك الذكي في عالم الطبخ</p>
+       </div>
+      </div>
+      <nav class="hidden md:flex items-center gap-6"><a href="#recipes" class="text-white/80 hover:text-amber-300 transition-colors">الوصفات</a> <a href="#categories" class="text-white/80 hover:text-amber-300 transition-colors">التصنيفات</a> <a href="#chat" class="golden-btn px-5 py-2 rounded-full text-gray-900 font-bold">ابدأ الآن</a>
+      </nav>
+     </div>
+    </div>
+   </header><!-- Hero Section -->
+   <section class="py-16 px-4">
+    <div class="max-w-7xl mx-auto text-center">
+     <div class="inline-flex items-center gap-2 glass-card px-4 py-2 rounded-full mb-6"><span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span> <span class="text-amber-200/80 text-sm">مدعوم بالذكاء الاصطناعي</span>
+     </div>
+     <h2 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">اكتشف عالم <span class="bg-gradient-to-l from-amber-300 via-amber-400 to-amber-500 bg-clip-text text-transparent"> النكهات </span> <br>
+      مع مساعد عهد الذكي</h2>
+     <p class="text-white/70 text-lg md:text-xl max-w-2xl mx-auto mb-10">اسأل عن أي وصفة، احصل على نصائح الطبخ، واكتشف أسرار المطبخ العربي والعالمي مع تقنية الذكاء الاصطناعي</p><!-- Quick Search -->
+     <div class="glass-card rounded-2xl p-2 max-w-2xl mx-auto flex items-center gap-2"><input type="text" id="quick-search" placeholder="ابحث عن وصفة... مثل: كبسة، منسف، بسبوسة" class="flex-1 bg-transparent px-4 py-3 text-white placeholder-white/40 outline-none"> <button onclick="searchRecipe()" class="golden-btn px-6 py-3 rounded-xl text-gray-900 font-bold flex items-center gap-2">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+       </svg> ابحث </button>
+     </div>
+    </div>
+   </section><!-- Categories -->
+   <section id="categories" class="py-12 px-4">
+    <div class="max-w-7xl mx-auto">
+     <h3 class="text-2xl font-bold mb-6 text-center">تصفح حسب النوع</h3>
+     <div class="flex flex-wrap justify-center gap-3"><button onclick="filterCategory('all')" class="category-chip active glass-card px-5 py-2 rounded-full text-white/90 font-medium" data-category="all"> 🍽️ الكل </button> <button onclick="filterCategory('main')" class="category-chip glass-card px-5 py-2 rounded-full text-white/90 font-medium" data-category="main"> 🥘 أطباق رئيسية </button> <button onclick="filterCategory('dessert')" class="category-chip glass-card px-5 py-2 rounded-full text-white/90 font-medium" data-category="dessert"> 🍰 حلويات </button> <button onclick="filterCategory('appetizer')" class="category-chip glass-card px-5 py-2 rounded-full text-white/90 font-medium" data-category="appetizer"> 🥗 مقبلات </button> <button onclick="filterCategory('drink')" class="category-chip glass-card px-5 py-2 rounded-full text-white/90 font-medium" data-category="drink"> 🥤 مشروبات </button>
+     </div>
+    </div>
+   </section><!-- Recipe Cards -->
+   <section id="recipes" class="py-12 px-4">
+    <div class="max-w-7xl mx-auto">
+     <div class="flex items-center justify-between mb-8">
+      <h3 class="text-2xl font-bold">وصفات مميزة</h3><span class="text-amber-300/70 text-sm">اضغط على الوصفة لمعرفة التفاصيل</span>
+     </div>
+     <div id="recipes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Recipe cards will be inserted here -->
+     </div>
+    </div>
+   </section><!-- AI Chat Section -->
+   <section id="chat" class="py-12 px-4">
+    <div class="max-w-4xl mx-auto">
+     <div class="glass-card rounded-3xl overflow-hidden"><!-- Chat Header -->
+      <div class="bg-gradient-to-l from-amber-600/20 to-amber-800/20 px-6 py-4 border-b border-white/10">
+       <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full golden-btn flex items-center justify-center" style="animation: pulse-glow 2s infinite;"><span class="text-xl">🤖</span>
+        </div>
+        <div>
+         <h4 class="font-bold text-lg">مساعد الطبخ الذكي</h4>
+         <p class="text-amber-200/60 text-sm flex items-center gap-2"><span class="w-2 h-2 bg-green-400 rounded-full"></span> متصل الآن</p>
+        </div>
+       </div>
+      </div><!-- Chat Messages -->
+      <div id="chat-messages" class="h-96 overflow-y-auto scroll-fade p-6 space-y-4"><!-- Welcome Message -->
+       <div class="chat-bubble-ai rounded-2xl rounded-tr-sm p-4 max-w-md animate-slide-in">
+        <p class="text-white/90">أهلاً بك! 👋 أنا مساعدك الذكي في عالم الطبخ. <br><br>
+          يمكنني مساعدتك في:</p>
+        <ul class="mt-3 space-y-2 text-white/80">
+         <li>🍳 وصفات من جميع أنحاء العالم</li>
+         <li>💡 نصائح وحيل الطبخ</li>
+         <li>🥗 بدائل المكونات</li>
+         <li>⏱️ تقدير أوقات الطبخ</li>
+        </ul>
+        <p class="mt-3 text-amber-300">اسألني عن أي شيء!</p>
+       </div>
+      </div><!-- Chat Input -->
+      <div class="p-4 border-t border-white/10">
+       <div class="flex items-center gap-3"><input type="text" id="chat-input" placeholder="اسأل عن أي وصفة..." class="flex-1 bg-white/10 rounded-xl px-4 py-3 text-white placeholder-white/40 outline-none focus:ring-2 focus:ring-amber-400/50 transition-all" onkeypress="if(event.key === 'Enter') sendMessage()"> <button onclick="sendMessage()" class="golden-btn p-3 rounded-xl text-gray-900">
+         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+         </svg></button>
+       </div><!-- Quick Suggestions -->
+       <div class="flex flex-wrap gap-2 mt-3"><button onclick="askQuestion('كيف أعمل كبسة لحم؟')" class="text-xs bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full transition-colors"> كبسة لحم 🍖 </button> <button onclick="askQuestion('وصفة بسبوسة سهلة')" class="text-xs bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full transition-colors"> بسبوسة 🍰 </button> <button onclick="askQuestion('طريقة عمل الفلافل')" class="text-xs bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full transition-colors"> فلافل 🧆 </button> <button onclick="askQuestion('ما بديل البيض في الكيك؟')" class="text-xs bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full transition-colors"> بدائل المكونات 🔄 </button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="glass-card mt-12 py-8 px-4">
+    <div class="max-w-7xl mx-auto text-center">
+     <p class="text-white/60> 2026 </p>
+     <p class="text-amber-300/50 text-sm mt-2">© 2026 - جميع الحقوق محفوظة</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      site_title:'شيف عهد',
+      site_subtitle: 'مساعدك الذكي في عالم الطبخ',
+      chat_placeholder: 'اسأل عن أي وصفة...',
+      primary_color: '#722F37',
+      secondary_color: '#D4AF37',
+      text_color: '#FFFFFF'
+    };
+
+    // Sample recipes data
+    const recipes = [
+      { id: 1, name: 'كبسة لحم سعودية', category: 'main', emoji: '🍖', time: '60 دقيقة', difficulty: 'متوسط', description: 'طبق الكبسة الشهير بالأرز واللحم والبهارات العربية' },
+      { id: 2, name: 'منسف أردني', category: 'main', emoji: '🥘', time: '90 دقيقة', difficulty: 'صعب', description: 'الطبق الوطني الأردني باللبن الجميد' },
+      { id: 3, name: 'بسبوسة', category: 'dessert', emoji: '🍰', time: '45 دقيقة', difficulty: 'سهل', description: 'حلوى عربية بالسميد والقطر' },
+      { id: 4, name: 'كنافة نابلسية', category: 'dessert', emoji: '🧀', time: '40 دقيقة', difficulty: 'متوسط', description: 'كنافة بالجبنة المطاطية والقطر' },
+      { id: 5, name: 'حمص بالطحينة', category: 'appetizer', emoji: '🥗', time: '15 دقيقة', difficulty: 'سهل', description: 'مقبلة لذيذة من الحمص المهروس' },
+      { id: 6, name: 'عصير ليمون بالنعناع', category: 'drink', emoji: '🍋', time: '5 دقائق', difficulty: 'سهل', description: 'مشروب منعش للصيف' },
+    ];
+
+    // Render recipes
+    function renderRecipes(filter = 'all') {
+      const grid = document.getElementById('recipes-grid');
+      const filtered = filter === 'all' ? recipes : recipes.filter(r => r.category === filter);
+      
+      grid.innerHTML = filtered.map((recipe, index) => `
+        <div class="recipe-card rounded-2xl p-6 cursor-pointer animate-slide-in" style="animation-delay: ${index * 0.1}s" onclick="showRecipeInChat('${recipe.name}')">
+          <div class="text-5xl mb-4">${recipe.emoji}</div>
+          <h4 class="text-xl font-bold mb-2">${recipe.name}</h4>
+          <p class="text-white/60 text-sm mb-4">${recipe.description}</p>
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-amber-300">⏱️ ${recipe.time}</span>
+            <span class="glass-card px-3 py-1 rounded-full text-white/80">${recipe.difficulty}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Filter category
+    function filterCategory(category) {
+      document.querySelectorAll('.category-chip').forEach(chip => {
+        chip.classList.remove('active');
+        if (chip.dataset.category === category) {
+          chip.classList.add('active');
+        }
+      });
+      renderRecipes(category);
+    }
+
+    // Show recipe in chat
+    function showRecipeInChat(recipeName) {
+      askQuestion(`أريد وصفة ${recipeName} بالتفصيل`);
+      document.getElementById('chat').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Search recipe
+    function searchRecipe() {
+      const query = document.getElementById('quick-search').value;
+      if (query.trim()) {
+        askQuestion(`ابحث عن وصفة: ${query}`);
+        document.getElementById('chat').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // Ask question shortcut
+    function askQuestion(question) {
+      document.getElementById('chat-input').value = question;
+      sendMessage();
+    }
+
+    // Send message to AI
+    function sendMessage() {
+      const input = document.getElementById('chat-input');
+      const message = input.value.trim();
+      if (!message) return;
+
+      const chatMessages = document.getElementById('chat-messages');
+      
+      // Add user message
+      chatMessages.innerHTML += `
+        <div class="flex justify-start">
+          <div class="chat-bubble-user rounded-2xl rounded-tl-sm p-4 max-w-md text-gray-900 font-medium animate-slide-in">
+            ${message}
+          </div>
+        </div>
+      `;
+
+      input.value = '';
+      
+      // Show typing indicator
+      const typingId = 'typing-' + Date.now();
+      chatMessages.innerHTML += `
+        <div id="${typingId}" class="chat-bubble-ai rounded-2xl rounded-tr-sm p-4 max-w-md animate-slide-in">
+          <div class="typing-indicator flex gap-1">
+            <span class="w-2 h-2 bg-amber-400 rounded-full"></span>
+            <span class="w-2 h-2 bg-amber-400 rounded-full"></span>
+            <span class="w-2 h-2 bg-amber-400 rounded-full"></span>
+          </div>
+        </div>
+      `;
+      
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      // Simulate AI response
+      setTimeout(() => {
+        const typing = document.getElementById(typingId);
+        if (typing) typing.remove();
+        
+        const response = generateAIResponse(message);
+        chatMessages.innerHTML += `
+          <div class="chat-bubble-ai rounded-2xl rounded-tr-sm p-4 max-w-md animate-slide-in">
+            ${response}
+          </div>
+        `;
+        
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }, 1500);
+    }
+
+    // Generate AI response
+    function generateAIResponse(question) {
+      const q = question.toLowerCase();
+      
+      if (q.includes('كبسة')) {
+        return `
+          <p class="font-bold text-amber-300 mb-2">🍖 وصفة كبسة اللحم السعودية</p>
+          <p class="text-white/80 mb-3">إليك الوصفة الكاملة:</p>
+          <p class="font-medium mb-2">المكونات:</p>
+          <ul class="text-white/70 space-y-1 mb-3">
+            <li>• 1 كغ لحم غنم أو دجاج</li>
+            <li>• 3 أكواب أرز بسمتي</li>
+            <li>• 2 بصلة مفرومة</li>
+            <li>• 4 فصوص ثوم</li>
+            <li>• 2 طماطم مبشورة</li>
+            <li>• بهارات كبسة، ملح، فلفل</li>
+          </ul>
+          <p class="font-medium mb-2">الطريقة:</p>
+          <ol class="text-white/70 space-y-1">
+            <li>1. اقلي البصل حتى يذبل</li>
+            <li>2. أضف اللحم وقلّب حتى يتغير لونه</li>
+            <li>3. أضف الطماطم والبهارات والماء</li>
+            <li>4. اترك اللحم حتى ينضج</li>
+            <li>5. أضف الأرز المنقوع واطبخ 25 دقيقة</li>
+          </ol>
+          <p class="text-amber-300 mt-3">بالعافية! 😋</p>
+        `;
+      }
+      
+      if (q.includes('بسبوسة')) {
+        return `
+          <p class="font-bold text-amber-300 mb-2">🍰 وصفة البسبوسة</p>
+          <p class="text-white/80 mb-3">حلوى عربية لذيذة وسهلة!</p>
+          <p class="font-medium mb-2">المكونات:</p>
+          <ul class="text-white/70 space-y-1 mb-3">
+            <li>• 2 كوب سميد</li>
+            <li>• 1 كوب سكر</li>
+            <li>• 1 كوب زبادي</li>
+            <li>• نصف كوب زيت</li>
+            <li>• 1 ملعقة بيكنج باودر</li>
+            <li>• قطر للتحلية</li>
+          </ul>
+          <p class="font-medium mb-2">الطريقة:</p>
+          <ol class="text-white/70 space-y-1">
+            <li>1. اخلط المكونات الجافة ثم الرطبة</li>
+            <li>2. صب في صينية مدهونة</li>
+            <li>3. اخبز على 180° لمدة 30 دقيقة</li>
+            <li>4. صب القطر البارد على البسبوسة الساخنة</li>
+          </ol>
+          <p class="text-amber-300 mt-3">صحتين! 🎉</p>
+        `;
+      }
+      
+      if (q.includes('فلافل')) {
+        return `
+          <p class="font-bold text-amber-300 mb-2">🧆 وصفة الفلافل</p>
+          <p class="font-medium mb-2">المكونات:</p>
+          <ul class="text-white/70 space-y-1 mb-3">
+            <li>• 2 كوب حمص منقوع</li>
+            <li>• بصلة + ثوم</li>
+            <li>• بقدونس وكزبرة طازجة</li>
+            <li>• كمون وكزبرة مطحونة</li>
+          </ul>
+          <p class="text-white/70">اخلط كل شيء، شكّل أقراص، واقلها بزيت ساخن! 🔥</p>
+        `;
+      }
+      
+      if (q.includes('بديل') || q.includes('بدائل')) {
+        return `
+          <p class="font-bold text-amber-300 mb-2">🔄 بدائل المكونات الشائعة</p>
+          <ul class="text-white/70 space-y-2">
+            <li><strong>البيض:</strong> موز مهروس، زبادي، أو بذور الكتان</li>
+            <li><strong>الحليب:</strong> حليب جوز الهند أو اللوز</li>
+            <li><strong>الزبدة:</strong> زيت زيتون أو زيت جوز الهند</li>
+            <li><strong>السكر:</strong> عسل، تمر، أو ستيفيا</li>
+          </ul>
+          <p class="text-amber-300 mt-3">هل تحتاج بديل لمكون معين؟ 🤔</p>
+        `;
+      }
+      
+      // Default response
+      return `
+        <p class="text-white/90">شكراً لسؤالك! 😊</p>
+        <p class="text-white/70 mt-2">
+          سأكون سعيداً بمساعدتك في تحضير "${question.substring(0, 30)}..."
+        </p>
+        <p class="text-white/70 mt-2">
+          للحصول على أفضل النتائج، جرب أن تسأل عن:
+        </p>
+        <ul class="text-amber-300/80 mt-2 space-y-1">
+          <li>• وصفة طبق معين بالتفصيل</li>
+          <li>• بدائل مكون ما</li>
+          <li>• نصائح للطبخ</li>
+        </ul>
+      `;
+    }
+
+    // Element SDK initialization
+    async function initApp() {
+      renderRecipes();
+      
+      if (window.elementSdk) {
+        const element = {
+          defaultConfig,
+          onConfigChange: async (config) => {
+            document.getElementById('site-title').textContent = config.site_title || defaultConfig.site_title;
+            document.getElementById('site-subtitle').textContent = config.site_subtitle || defaultConfig.site_subtitle;
+            document.getElementById('chat-input').placeholder = config.chat_placeholder || defaultConfig.chat_placeholder;
+          },
+          mapToCapabilities: (config) => ({
+            recolorables: [
+              {
+                get: () => config.primary_color || defaultConfig.primary_color,
+                set: (value) => { config.primary_color = value; window.elementSdk.setConfig({ primary_color: value }); }
+              },
+              {
+                get: () => config.secondary_color || defaultConfig.secondary_color,
+                set: (value) => { config.secondary_color = value; window.elementSdk.setConfig({ secondary_color: value }); }
+              },
+              {
+                get: () => config.text_color || defaultConfig.text_color,
+                set: (value) => { config.text_color = value; window.elementSdk.setConfig({ text_color: value }); }
+              }
+            ],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined
+          }),
+          mapToEditPanelValues: (config) => new Map([
+            ['site_title', config.site_title || defaultConfig.site_title],
+            ['site_subtitle', config.site_subtitle || defaultConfig.site_subtitle],
+            ['chat_placeholder', config.chat_placeholder || defaultConfig.chat_placeholder]
+          ])
+        };
+        
+        window.elementSdk.init(element);
+      }
+    }
+
+    initApp();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c959123a559e177',t:'MTc3MDMyNzYzNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
